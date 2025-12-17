@@ -1,0 +1,41 @@
+# .gitignore
+
+# 바이너리
+bin/
+*.exe
+tmp/
+
+# 환경변수 (민감 정보)
+.env
+.env.local
+.env.*.local
+
+# 테스트 커버리지
+coverage.out
+coverage.html
+
+# 로그
+logs/
+*.log
+build-errors.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 의존성
+vendor/
+
+# Docker
+docker-compose.override.yml
+
+# 민감한 설정 파일 (프로덕션)
+config/config.production.yaml
+config/config.staging.yaml
+.mcp.json

@@ -1,0 +1,131 @@
+# .golangci.yaml - 린트 설정
+run:
+  timeout: 5m
+  issues-exit-code: 1
+  tests: true
+  skip-dirs:
+    - vendor
+    - testdata
+    - docs
+
+output:
+  formats:
+    - format: colored-line-number
+  print-issued-lines: true
+  print-linter-name: true
+  sort-results: true
+
+linters:
+  enable:
+    # 기본 린터
+    - errcheck # 에러 체크 누락
+    - gosimple # 단순화 가능한 코드
+    - govet # Go vet
+    - ineffassign # 비효율적 할당
+    - staticcheck # 정적 분석
+    - unused # 사용되지 않는 코드
+
+    # 추가 린터
+    - bodyclose # HTTP body close 누락
+    - contextcheck # context 전파 확인
+    - dupl # 중복 코드
+    - errname # 에러 네이밍 규칙
+    - errorlint # 에러 래핑 검사
+    - exhaustive # enum switch 완전성
+    - gocognit # 인지 복잡도
+    - goconst # 상수로 추출할 문자열
+    - gocritic # 코드 품질
+    - gocyclo # 순환 복잡도
+    - gofmt # 포맷팅
+    - goimports # import 정렬
+    - gosec # 보안 검사
+    - misspell # 오타 검사
+    - nakedret # naked return
+    - nilerr # nil 에러 반환
+    - noctx # HTTP 요청 context
+    - prealloc # 슬라이스 사전 할당
+    - revive # 스타일 검사
+    - unconvert # 불필요한 타입 변환
+    - unparam # 사용되지 않는 파라미터
+    - whitespace # 불필요한 공백
+
+  disable:
+    - depguard # 의존성 가드 (설정 복잡)
+    - funlen # 함수 길이 (너무 엄격)
+    - gochecknoglobals # 전역 변수 (로거 등 필요)
+    - lll # 줄 길이 (너무 엄격)
+    - wsl # 공백 스타일 (너무 엄격)
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+
+  govet:
+    enable-all: true
+    disable:
+      - fieldalignment # 구조체 필드 정렬 (최적화 필요시만)
+
+  gocyclo:
+    min-complexity: 15
+
+  gocognit:
+    min-complexity: 20
+
+  dupl:
+    threshold: 100
+
+  goconst:
+    min-len: 3
+    min-occurrences: 3
+
+  misspell:
+    locale: US
+
+  nakedret:
+    max-func-lines: 30
+
+  prealloc:
+    simple: true
+    range-loops: true
+    for-loops: true
+
+  revive:
+    rules:
+      - name: blank-imports
+      - name: context-as-argument
+      - name: context-keys-type
+      - name: dot-imports
+      - name: error-return
+      - name: error-strings
+      - name: error-naming
+      - name: exported
+      - name: increment-decrement
+      - name: indent-error-flow
+      - name: range
+      - name: receiver-naming
+      - name: time-naming
+      - name: unexported-return
+      - name: var-declaration
+      - name: var-naming
+
+  gosec:
+    excludes:
+      - G104 # 에러 체크 (errcheck와 중복)
+
+issues:
+  exclude-rules:
+    # 테스트 파일에서 중복 허용
+    - path: _test\.go
+      linters:
+        - dupl
+        - gosec
+
+    # main 파일에서 에러 출력 허용
+    - path: cmd/
+      linters:
+        - gochecknoglobals
+
+  max-issues-per-linter: 50
+  max-same-issues: 3
+  new: false
